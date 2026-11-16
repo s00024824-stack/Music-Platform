@@ -1,4 +1,6 @@
 package com.example.musicplatform.model;
+import java.util.List;
+import java.util.ArrayList;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -18,4 +20,7 @@ public class Artist extends User {
 
     @Column(columnDefinition = "TEXT")
     private String bio ;
+
+    @OneToMany(mappedBy = "artist")
+    private List<Album> albums = new ArrayList<>();
 }
