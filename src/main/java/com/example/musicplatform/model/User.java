@@ -1,7 +1,7 @@
 package com.example.musicplatform.model;
 
-import jakarta.persistence.*;
 import com.example.musicplatform.model.enums.Role;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
