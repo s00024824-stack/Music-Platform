@@ -23,4 +23,13 @@ public class Artist extends User {
 
     @OneToMany(mappedBy = "artist")
     private List<Album> albums = new ArrayList<>();
+
+
+    @ManyToMany
+    @JoinTable(
+            name = "artist_genres",
+            joinColumns = @JoinColumn(name = "artist_id"),
+            inverseJoinColumns = @JoinColumn(name = "genre_id")
+    )
+    private List<Genre> genres = new ArrayList<>();
 }
