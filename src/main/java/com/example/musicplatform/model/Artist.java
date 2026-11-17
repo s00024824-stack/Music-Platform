@@ -32,4 +32,7 @@ public class Artist extends User {
             inverseJoinColumns = @JoinColumn(name = "genre_id")
     )
     private List<Genre> genres = new ArrayList<>();
+
+    @OneToMany(mappedBy = "artist")
+    private List<Event> events = new ArrayList<>();
 }
