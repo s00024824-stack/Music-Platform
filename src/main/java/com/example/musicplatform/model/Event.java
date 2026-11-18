@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -35,5 +37,8 @@ public class Event {
     @ManyToOne
     @JoinColumn(name = "artist_id")
     private Artist artist;
+
+    @OneToMany(mappedBy = "event")
+    private List<Booking> bookings = new ArrayList<>();
 
 }
