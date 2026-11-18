@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Entity
@@ -32,6 +34,9 @@ public class Track {
     @ManyToOne
     @JoinColumn(name = "album_id")
     private Album album;
+
+    @OneToMany(mappedBy = "track")
+    private List<PlaylistTrack> playlistTracks = new ArrayList<>();
 
 
 
