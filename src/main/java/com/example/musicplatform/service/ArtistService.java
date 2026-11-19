@@ -17,6 +17,29 @@ public class ArtistService {
     }
 
     public List<Artist> getAll() {
+
         return artistRepository.findAll();
+    }
+
+    public Artist getById(Long id) {
+        return artistRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Artist not found with id " + id));
+    }
+
+    public Artist create(Artist artist) {
+        return artistRepository.save(artist);
+    }
+
+    public void delete(Long id) {
+        artistRepository.deleteById(id);
+    }
+    public Artist update(Long id, Artist updatedArtist) {
+        Artist artist = getById(id);
+        artist.setFirstName(updatedArtist.getFirstName());
+        artist.setLastName(updatedArtist.getLastName());
+        artist.setEmail(updatedArtist.getEmail());
+        artist.setStageName(updatedArtist.getStageName());
+        artist.setBio(updatedArtist.getBio());
+        return artistRepository.save(artist);
     }
 }
