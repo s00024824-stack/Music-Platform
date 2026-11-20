@@ -9,15 +9,38 @@ import java.util.List;
 @Service
 public class EventService {
 
-    private final EventRepository  eventRepository;
+    private final EventRepository eventRepository;
 
     @Autowired
     public EventService(EventRepository eventRepository) {
-
         this.eventRepository = eventRepository;
     }
 
     public List<Event> getAll() {
         return eventRepository.findAll();
+    }
+
+    public Event getById(Long id) {
+        return eventRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Event not found with id " + id));
+    }
+
+    public Event create(Event event) {
+        return eventRepository.save(event);
+    }
+
+    public void delete(Long id) {
+        eventRepository.deleteById(id);
+    }
+
+    public Event update(Long id, Event updatedEvent) {
+        Event event = getById(id);
+        event.setName(updatedEvent.getName());
+        event.setEventDate(updatedEvent.getEventDate());
+        event.setLocation(updatedEvent.getLocation());
+        event.setCapacity(updatedEvent.getCapacity());
+        event.setPrice(updatedEvent.getPrice());
+        event.setArtist(updatedEvent.getArtist());
+        return eventRepository.save(event);
     }
 }
