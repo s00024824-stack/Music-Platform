@@ -1,6 +1,7 @@
 package com.example.musicplatform.controller;
 
 import com.example.musicplatform.model.Artist;
+import com.example.musicplatform.model.Track;
 import com.example.musicplatform.service.ArtistService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,11 +20,11 @@ public class ArtistController {
         this.artistService = artistService;
 
     }
-
     @GetMapping
     public ResponseEntity<List<Artist>> getAll() {
         return ResponseEntity.ok(artistService.getAll());
     }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<Artist> getById(@PathVariable Long id) {

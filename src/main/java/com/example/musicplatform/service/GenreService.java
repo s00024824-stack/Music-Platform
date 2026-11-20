@@ -19,4 +19,23 @@ public class GenreService {
     public List<Genre> getAll() {
         return genreRepository.findAll();
     }
+    public Genre getById(Long id) {
+        return genreRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Genre not found with id" + id));
+    }
+    public Genre create(Genre genre){
+        return genreRepository.save(genre);
+    }
+    public void delete(Long id) {
+        genreRepository.deleteById(id);
+
+    }
+    public Genre update(Long id , Genre updatedGenre ) {
+        Genre genre = getById(id);
+        genre.setName(updatedGenre.getName());
+        genre.setDescription(updatedGenre.getDescription());
+        return genreRepository.save(genre);
+
+    }
+
 }
