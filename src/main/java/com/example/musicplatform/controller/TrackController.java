@@ -32,12 +32,12 @@ public class TrackController {
         return ResponseEntity.status(HttpStatus.CREATED). body(trackService.create(track));
     }
 
-    @DeleteMapping("{/id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id){
         trackService.delete(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
-    @PutMapping("{/id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Track> update ( @PathVariable Long id, @RequestBody Track track ){
         return ResponseEntity.ok(trackService.update(id, track));
     }
