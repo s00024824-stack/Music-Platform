@@ -1,6 +1,6 @@
 package com.example.musicplatform.model;
 
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,13 +9,10 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
-
+@Entity
 @Getter
 @Setter
 @NoArgsConstructor
-
-@Entity
-
 public class Genre {
 
     @Id
@@ -26,17 +23,10 @@ public class Genre {
     private String name;
 
     @Column(columnDefinition = "TEXT")
-    private String description; // opzionale, nessun vincolo
+    private String description;
 
-
+    @JsonIgnore
     @ManyToMany(mappedBy = "genres")
     private List<Artist> artists = new ArrayList<>();
 
-
 }
-
-
-
-
-
-

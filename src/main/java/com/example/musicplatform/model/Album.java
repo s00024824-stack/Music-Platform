@@ -1,4 +1,5 @@
 package com.example.musicplatform.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -31,7 +32,7 @@ public class Album {
     @JoinColumn(name = "artist_id")
     private Artist artist;
 
-
+    @JsonIgnore
     @OneToMany(mappedBy = "album")
     private List<Track> tracks = new ArrayList<>();
 }

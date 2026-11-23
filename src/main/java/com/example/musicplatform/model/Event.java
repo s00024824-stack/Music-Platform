@@ -1,5 +1,6 @@
 package com.example.musicplatform.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -38,6 +39,7 @@ public class Event {
     @JoinColumn(name = "artist_id")
     private Artist artist;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "event")
     private List<Booking> bookings = new ArrayList<>();
 

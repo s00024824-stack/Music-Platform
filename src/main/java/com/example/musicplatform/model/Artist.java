@@ -2,6 +2,7 @@ package com.example.musicplatform.model;
 import java.util.List;
 import java.util.ArrayList;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,6 +22,7 @@ public class Artist extends User {
     @Column(columnDefinition = "TEXT")
     private String bio ;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "artist")
     private List<Album> albums = new ArrayList<>();
 
@@ -33,6 +35,7 @@ public class Artist extends User {
     )
     private List<Genre> genres = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "artist")
     private List<Event> events = new ArrayList<>();
 }
