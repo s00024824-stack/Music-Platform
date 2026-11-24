@@ -3,6 +3,9 @@ package com.example.musicplatform.model;
 import com.example.musicplatform.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
@@ -24,15 +27,22 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "L'email è obbligatoria")
+    @Email(message = "Formato email non valido")
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
+
+    @NotBlank(message = "Password è obbligatoria")
+    @Size(min = 8, max = 100, message = "La password deve avere almeno 8 caratteri")
     @Column(nullable = false, length = 100)
     private String password;
 
+    @NotBlank(message = "il nome è obbligatorio")
     @Column(nullable = false, length = 50)
     private String firstName;
 
+    @NotBlank(message = "il cognome è obbligatorio" )
     @Column(nullable = false, length = 50)
     private String lastName;
 

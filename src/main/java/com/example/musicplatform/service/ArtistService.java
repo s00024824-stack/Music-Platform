@@ -1,9 +1,12 @@
 package com.example.musicplatform.service;
 
+import com.example.musicplatform.exception.ResourceNotFoundException;
 import com.example.musicplatform.model.Artist;
 import com.example.musicplatform.repository.ArtistRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -23,10 +26,11 @@ public class ArtistService {
 
     public Artist getById(Long id) {
         return artistRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Artist not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Artist not found with id " + id));
     }
 
     public Artist create(Artist artist) {
+        artist.setRegisteredAt(LocalDate.now());
         return artistRepository.save(artist);
     }
 

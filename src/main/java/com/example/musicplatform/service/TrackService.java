@@ -1,5 +1,6 @@
 package com.example.musicplatform.service;
 
+import com.example.musicplatform.exception.ResourceNotFoundException;
 import com.example.musicplatform.model.Track;
 import com.example.musicplatform.repository.TrackRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ public class TrackService {
 
     public Track getById(Long id) {
         return trackRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Track not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Track not found with id " + id));
     }
 
     public Track create(Track track) {

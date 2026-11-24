@@ -1,5 +1,6 @@
 package com.example.musicplatform.service;
 
+import com.example.musicplatform.exception.ResourceNotFoundException;
 import com.example.musicplatform.model.Event;
 import com.example.musicplatform.repository.EventRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ public class EventService {
 
     public Event getById(Long id) {
         return eventRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Event not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found with id " + id));
     }
 
     public Event create(Event event) {

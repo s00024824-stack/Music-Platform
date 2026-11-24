@@ -1,4 +1,5 @@
 package com.example.musicplatform.service;
+import com.example.musicplatform.exception.ResourceNotFoundException;
 import com.example.musicplatform.model.Album;
 import com.example.musicplatform.repository.AlbumRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ public class AlbumService {
 
     public Album getById(Long id) {
         return albumRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Album not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Album not found with id " + id));
     }
 
     public Album create(Album album) {
