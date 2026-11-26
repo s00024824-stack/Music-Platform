@@ -2,6 +2,7 @@ package com.example.musicplatform.controller;
 
 import com.example.musicplatform.model.Genre;
 import com.example.musicplatform.service.GenreService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ public class GenreController {
 
     }
     @PostMapping
-    public ResponseEntity<Genre> create(@RequestBody Genre genre){
+    public ResponseEntity<Genre> create(@Valid  @RequestBody Genre genre){
         return ResponseEntity.status(HttpStatus.CREATED).body(genreService.create(genre));
 
     }
@@ -41,7 +42,7 @@ public class GenreController {
 
     }
     @PutMapping("/{id}")
-    public ResponseEntity<Genre> update (@PathVariable Long id, @RequestBody Genre genre) {
+    public ResponseEntity<Genre> update (@PathVariable Long id, @Valid @RequestBody Genre genre) {
         return ResponseEntity.ok(genreService.update(id, genre));
     }
 }

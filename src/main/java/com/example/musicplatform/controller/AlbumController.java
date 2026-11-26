@@ -1,6 +1,7 @@
 package com.example.musicplatform.controller;
 import com.example.musicplatform.model.Album;
 import com.example.musicplatform.service.AlbumService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ public class AlbumController {
     }
 
     @PostMapping
-    public ResponseEntity<Album> create(@RequestBody Album album) {
+    public ResponseEntity<Album> create(@Valid @RequestBody Album album) {
         return ResponseEntity.status(HttpStatus.CREATED).body(albumService.create(album));
     }
 
@@ -41,7 +42,7 @@ public class AlbumController {
 
     }
     @PutMapping("/{id}")
-    public ResponseEntity<Album> update(@PathVariable Long id, @RequestBody Album album) {
+    public ResponseEntity<Album> update(@PathVariable Long id, @Valid @RequestBody Album album) {
         return ResponseEntity.ok(albumService.update(id, album));
     }
 }

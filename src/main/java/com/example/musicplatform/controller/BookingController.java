@@ -2,6 +2,7 @@ package com.example.musicplatform.controller;
 
 import com.example.musicplatform.model.Booking;
 import com.example.musicplatform.service.BookingService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ public class BookingController {
     }
 
     @PostMapping
-    public ResponseEntity<Booking> create(@RequestBody Booking booking) {
+    public ResponseEntity<Booking> create(@Valid @RequestBody Booking booking) {
         return ResponseEntity.status(HttpStatus.CREATED).body(bookingService.create(booking));
     }
 
@@ -41,7 +42,7 @@ public class BookingController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Booking> update(@PathVariable Long id, @RequestBody Booking booking) {
+    public ResponseEntity<Booking> update(@PathVariable Long id, @Valid @RequestBody Booking booking) {
         return ResponseEntity.ok(bookingService.update(id, booking));
     }
 }

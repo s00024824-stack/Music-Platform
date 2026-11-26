@@ -2,6 +2,7 @@ package com.example.musicplatform.controller;
 
 import com.example.musicplatform.model.Event;
 import com.example.musicplatform.service.EventService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ public class EventController {
     }
 
     @PostMapping
-    public ResponseEntity<Event> create(@RequestBody Event event) {
+    public ResponseEntity<Event> create(@Valid @RequestBody Event event) {
         return ResponseEntity.status(HttpStatus.CREATED).body(eventService.create(event));
     }
 
@@ -41,7 +42,7 @@ public class EventController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Event> update(@PathVariable Long id, @RequestBody Event event) {
+    public ResponseEntity<Event> update(@PathVariable Long id, @Valid @RequestBody Event event) {
         return ResponseEntity.ok(eventService.update(id, event));
     }
 }

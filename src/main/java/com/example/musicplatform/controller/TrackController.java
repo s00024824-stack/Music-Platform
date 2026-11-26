@@ -2,6 +2,7 @@ package com.example.musicplatform.controller;
 
 import com.example.musicplatform.model.Track;
 import com.example.musicplatform.service.TrackService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +29,7 @@ public class TrackController {
     }
 
     @PostMapping
-    public ResponseEntity<Track> create(@RequestBody Track track) {
+    public ResponseEntity<Track> create(@Valid @RequestBody Track track) {
         return ResponseEntity.status(HttpStatus.CREATED). body(trackService.create(track));
     }
 
@@ -38,7 +39,7 @@ public class TrackController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
     @PutMapping("/{id}")
-    public ResponseEntity<Track> update ( @PathVariable Long id, @RequestBody Track track ){
+    public ResponseEntity<Track> update ( @PathVariable Long id, @Valid @RequestBody Track track ){
         return ResponseEntity.ok(trackService.update(id, track));
     }
 
