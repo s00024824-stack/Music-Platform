@@ -16,5 +16,8 @@ public class RegisterRequestDTO {
     private String password;
 
     @NotBlank
-    private String username;
+    private String firstName;
+
+    @NotBlank
+    private String lastName;
 }

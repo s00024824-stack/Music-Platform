@@ -2,6 +2,7 @@ package com.example.musicplatform.model;
 
 import com.example.musicplatform.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -32,7 +33,7 @@ public class User {
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @NotBlank(message = "Password è obbligatoria")
     @Size(min = 8, max = 100, message = "La password deve avere almeno 8 caratteri")
     @Column(nullable = false, length = 100)

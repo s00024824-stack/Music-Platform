@@ -16,7 +16,7 @@ public class Artist extends User {
 
 
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column( unique = true, length = 100)
     private String stageName;
 
     @Column(columnDefinition = "TEXT")

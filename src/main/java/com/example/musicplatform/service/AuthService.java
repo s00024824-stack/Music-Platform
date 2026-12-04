@@ -10,6 +10,8 @@ import com.example.musicplatform.security.JwtUtil;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+
 @Service
 public class AuthService {
     private final UserRepository userRepository;
@@ -25,9 +27,11 @@ public class AuthService {
     public AuthResponseDTO register(RegisterRequestDTO request) {
         User user = new User();
         user.setEmail(request.getEmail());
-        user.setFirstName(request.getUsername());
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(Role.FAN);
+        user.setRegisteredAt(LocalDate.now());
 
         userRepository.save(user);
 
