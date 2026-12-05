@@ -34,6 +34,10 @@ public class GlobalExceptionHandler {
         errors.put("message", "Conflitto: dato duplicato o violazione di un vincolo del database");
         return ResponseEntity.status(HttpStatus.CONFLICT).body(errors);
     }
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<String> handleForbidden(ForbiddenException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
 
 
 }

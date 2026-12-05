@@ -1,20 +1,25 @@
 package com.example.musicplatform.service;
 
+import com.example.musicplatform.exception.ForbiddenException;
 import com.example.musicplatform.exception.ResourceNotFoundException;
 import com.example.musicplatform.model.Event;
 import com.example.musicplatform.repository.EventRepository;
+import com.example.musicplatform.security.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
 public class EventService {
 
     private final EventRepository eventRepository;
+    private final SecurityUtils securityUtils;
 
     @Autowired
-    public EventService(EventRepository eventRepository) {
+    public EventService(EventRepository eventRepository, SecurityUtils securityUtils) {
         this.eventRepository = eventRepository;
+        this.securityUtils = securityUtils;
     }
 
     public List<Event> getAll() {
@@ -31,7 +36,14 @@ public class EventService {
     }
 
     public void delete(Long id) {
-        eventRepository.deleteById(id);
+        Event event = eventRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found with id " + id));
+
+        if (!securityUtils.isAdmin() && !event.getArtist().getEmail().equals(securityUtils.getCurrentUserEmail())) {
+            throw new ForbiddenException("Non puoi cancellare un evento che non ti appartiene");
+        }
+
+        eventRepository.delete(event);
     }
 
     public Event update(Long id, Event updatedEvent) {

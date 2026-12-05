@@ -1,8 +1,10 @@
 package com.example.musicplatform.service;
 
+import com.example.musicplatform.exception.ForbiddenException;
 import com.example.musicplatform.exception.ResourceNotFoundException;
 import com.example.musicplatform.model.Booking;
 import com.example.musicplatform.repository.BookingRepository;
+import com.example.musicplatform.security.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,10 +15,12 @@ import java.util.List;
 public class BookingService {
 
     private final BookingRepository bookingRepository;
+    private final SecurityUtils securityUtils;
 
     @Autowired
-    public BookingService(BookingRepository bookingRepository) {
+    public BookingService(BookingRepository bookingRepository, SecurityUtils securityUtils) {
         this.bookingRepository = bookingRepository;
+        this.securityUtils = securityUtils;
     }
 
     public List<Booking> getAll() {
@@ -34,7 +38,14 @@ public class BookingService {
     }
 
     public void delete(Long id) {
-        bookingRepository.deleteById(id);
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Booking not found with id " + id));
+
+        if (!securityUtils.isAdmin() && !booking.getUser().getEmail().equals(securityUtils.getCurrentUserEmail())) {
+            throw new ForbiddenException("Non puoi cancellare una prenotazione che non ti appartiene");
+        }
+
+        bookingRepository.delete(booking);
     }
 
     public Booking update(Long id, Booking updatedBooking) {
