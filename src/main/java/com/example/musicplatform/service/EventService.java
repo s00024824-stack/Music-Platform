@@ -1,11 +1,13 @@
 package com.example.musicplatform.service;
 
+import com.example.musicplatform.dto.ArtistStatsDTO;
 import com.example.musicplatform.exception.ForbiddenException;
 import com.example.musicplatform.exception.ResourceNotFoundException;
 import com.example.musicplatform.model.Event;
 import com.example.musicplatform.repository.EventRepository;
 import com.example.musicplatform.security.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -55,5 +57,15 @@ public class EventService {
         event.setPrice(updatedEvent.getPrice());
         event.setArtist(updatedEvent.getArtist());
         return eventRepository.save(event);
+    }
+    public List<Event> getAllSortedByDate(String direction) {
+        Sort.Direction sortDirection = direction.equalsIgnoreCase("desc")
+                ? Sort.Direction.DESC
+                : Sort.Direction.ASC;
+
+        return eventRepository.findAll(Sort.by(sortDirection, "eventDate"));
+    }
+    public ArtistStatsDTO getArtistStats(Long artistId) {
+        return eventRepository.getStatsByArtist(artistId);
     }
 }

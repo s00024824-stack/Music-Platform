@@ -1,5 +1,6 @@
 package com.example.musicplatform.controller;
 
+import com.example.musicplatform.dto.ArtistStatsDTO;
 import com.example.musicplatform.model.Event;
 import com.example.musicplatform.service.EventService;
 import jakarta.validation.Valid;
@@ -28,6 +29,16 @@ public class EventController {
     @GetMapping("/{id}")
     public ResponseEntity<Event> getById(@PathVariable Long id) {
         return ResponseEntity.ok(eventService.getById(id));
+    }
+
+    @GetMapping("/sorted")
+    public ResponseEntity<List<Event>> getSortedByDate(@RequestParam(defaultValue = "asc") String direction) {
+        return ResponseEntity.ok(eventService.getAllSortedByDate(direction));
+    }
+
+    @GetMapping("/stats/artist/{artistId}")
+    public ResponseEntity<ArtistStatsDTO> getArtistStats(@PathVariable Long artistId) {
+        return ResponseEntity.ok(eventService.getArtistStats(artistId));
     }
 
     @PostMapping
