@@ -1,6 +1,16 @@
 # Music Platform API
 
-Piattaforma REST per la gestione di una community musicale: artisti, album, tracce, eventi live, prenotazioni (con pagamento), playlist e generi. Progetto sviluppato per l'esame di **Programmazione Backend** (secondo anno, Epicode Malta).
+Piattaforma REST per la gestione di una community musicale: artisti, album, tracce, eventi live, prenotazioni (con pagamento), playlist e generi. 
+Progetto sviluppato per l'esame di **Programmazione Backend** ).
+
+## Funzionalità principali
+- Gestione utenti con ruoli (ADMIN, ARTIST, FAN) e autenticazione JWT
+- Autorizzazione basata su ruolo e su ownership delle risorse
+- Gestione completa (CRUD) di artisti, album, tracce, generi, eventi, prenotazioni, playlist
+- Aggiornamento immagine profilo dopo la registrazione
+- Ordinamento e aggregazioni sugli eventi (per data, statistiche per artista)
+- Ricerca artisti/tracce reali tramite iTunes Search API
+- Acquisto biglietti evento con pagamento simulato Stripe (test mode)
 
 ## Stack tecnologico
 
