@@ -55,6 +55,11 @@ public class ArtistService {
 
     public Artist update(Long id, Artist updatedArtist) {
         Artist artist = getById(id);
+
+        if (!securityUtils.isAdmin() && !artist.getEmail().equals(securityUtils.getCurrentUserEmail())) {
+            throw new ForbiddenException("Non puoi modificare un profilo artista che non è il tuo");
+        }
+
         artist.setFirstName(updatedArtist.getFirstName());
         artist.setLastName(updatedArtist.getLastName());
         artist.setEmail(updatedArtist.getEmail());
