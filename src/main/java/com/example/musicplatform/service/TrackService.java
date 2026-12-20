@@ -48,6 +48,11 @@ public class TrackService {
 
     public Track update(Long id, Track updatedTrack) {
         Track track = getById(id);
+
+        if (!securityUtils.isAdmin() && !track.getAlbum().getArtist().getEmail().equals(securityUtils.getCurrentUserEmail())) {
+            throw new ForbiddenException("Non puoi modificare una track che non ti appartiene");
+        }
+
         track.setTitle(updatedTrack.getTitle());
         track.setDurationSeconds(updatedTrack.getDurationSeconds());
         track.setAudioUrl(updatedTrack.getAudioUrl());
