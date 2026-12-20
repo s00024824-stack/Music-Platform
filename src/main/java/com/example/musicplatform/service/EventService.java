@@ -38,12 +38,13 @@ public class EventService {
     }
 
     public Event create(Event event) {
-        Artist currentArtist = (Artist) userRepository.findByEmail(securityUtils.getCurrentUserEmail())
-                .orElseThrow(() -> new ResourceNotFoundException("Artist non trovato"));
-        event.setArtist(currentArtist);
+        if (!securityUtils.isAdmin()) {
+            Artist currentArtist = (Artist) userRepository.findByEmail(securityUtils.getCurrentUserEmail())
+                    .orElseThrow(() -> new ResourceNotFoundException("Artist non trovato"));
+            event.setArtist(currentArtist);
+        }
         return eventRepository.save(event);
     }
-
     public void delete(Long id) {
         Event event = eventRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Event not found with id " + id));
