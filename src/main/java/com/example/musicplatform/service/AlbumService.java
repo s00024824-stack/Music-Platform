@@ -45,13 +45,19 @@ public class AlbumService {
 
         albumRepository.delete(album);
     }
-
     public Album update(Long id, Album updatedAlbum) {
         Album album = getById(id);
+
+        if (!securityUtils.isAdmin() && !album.getArtist().getEmail().equals(securityUtils.getCurrentUserEmail())) {
+            throw new ForbiddenException("Non puoi modificare un album che non ti appartiene");
+        }
+
         album.setTitle(updatedAlbum.getTitle());
         album.setCoverImageUrl(updatedAlbum.getCoverImageUrl());
         album.setReleaseDate(updatedAlbum.getReleaseDate());
         album.setArtist(updatedAlbum.getArtist());
         return albumRepository.save(album);
     }
+
+
 }
