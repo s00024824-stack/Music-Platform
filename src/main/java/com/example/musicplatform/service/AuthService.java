@@ -3,6 +3,7 @@ package com.example.musicplatform.service;
 import com.example.musicplatform.dto.AuthResponseDTO;
 import com.example.musicplatform.dto.LoginRequestDTO;
 import com.example.musicplatform.dto.RegisterRequestDTO;
+import com.example.musicplatform.exception.InvalidCredentialsException;
 import com.example.musicplatform.model.User;
 import com.example.musicplatform.model.enums.Role;
 import com.example.musicplatform.repository.UserRepository;
@@ -41,10 +42,10 @@ public class AuthService {
 
     public AuthResponseDTO login(LoginRequestDTO request) {
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("Credenziali non valide"));
+                .orElseThrow(() -> new InvalidCredentialsException("Credenziali non valide"));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Credenziali non valide");
+            throw new InvalidCredentialsException("Credenziali non valide");
         }
 
         String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
