@@ -24,6 +24,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/music/**").permitAll()
+                        .requestMatchers("/success", "/cancel").permitAll()
                         .requestMatchers(HttpMethod.GET, "/events/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/events").hasAnyRole("ARTIST", "ADMIN")
                         .anyRequest().authenticated()
